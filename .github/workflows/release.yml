@@ -75,8 +75,9 @@ jobs:
     - name: Locate VSIX
       id: vsix
       run: |
-        vsix="$(ls -1 *.vsix | head -n 1)"
-        test -n "$vsix"
+        archives=(./*.vsix)
+        vsix="${archives[0]#./}"
+        test -f "$vsix"
         echo "path=${vsix}" >> "$GITHUB_OUTPUT"
 
     - name: Push release commit and tag
