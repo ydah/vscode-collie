@@ -13,10 +13,9 @@ interface JsonRpcMessage {
 const LSP_TIMEOUT_MS = 5000;
 
 class LspProcess {
-  private readonly child = childProcess.spawn('collie-lsp', ['--stdio'], {
-    stdio: ['pipe', 'pipe', 'pipe'],
-    env: process.env
-  });
+  private readonly child = process.platform === 'win32'
+    ? childProcess.spawn('ruby', ['-S', 'collie-lsp', '--stdio'])
+    : childProcess.spawn('collie-lsp', ['--stdio']);
   private buffer = Buffer.alloc(0);
   private readonly pending = new Map<number | string, (message: JsonRpcMessage) => void>();
   private nextId = 1;

@@ -146,6 +146,17 @@ export const getServerLaunchCandidates = (
     displayCommand: 'collie-lsp'
   });
 
+  if (process.platform === 'win32') {
+    // RubyGems batch wrappers require a shell, unlike Ruby itself.
+    candidates.push({
+      command: 'ruby',
+      args: ['-S', 'collie-lsp', '--stdio'],
+      cwd: primaryWorkspacePath(workspaceFolder),
+      source: 'path',
+      displayCommand: 'ruby -S collie-lsp'
+    });
+  }
+
   return candidates;
 };
 
