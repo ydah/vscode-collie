@@ -64,6 +64,26 @@ suite('Server Setup Tests', () => {
     assert.deepStrictEqual(executableNamesForPlatform('linux'), ['collie-lsp']);
   });
 
+  test('uses Ruby as a fallback for the installed gem on Windows', function () {
+    if (process.platform !== 'win32') {
+      this.skip();
+    }
+
+    const testServer = process.env.COLLIE_LSP_TEST_SERVER;
+    delete process.env.COLLIE_LSP_TEST_SERVER;
+
+    try {
+      const candidates = getServerLaunchCandidates(baseConfig);
+      const candidate = candidates[candidates.length - 1];
+      assert.strictEqual(candidate?.command, 'ruby');
+      assert.deepStrictEqual(candidate?.args, ['-S', 'collie-lsp', '--stdio']);
+    } finally {
+      if (testServer) {
+        process.env.COLLIE_LSP_TEST_SERVER = testServer;
+      }
+    }
+  });
+
   test('custom path short-circuits launch candidate resolution', () => {
     const testServer = process.env.COLLIE_LSP_TEST_SERVER;
     delete process.env.COLLIE_LSP_TEST_SERVER;
