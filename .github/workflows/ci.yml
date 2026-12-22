@@ -16,16 +16,16 @@ jobs:
         vscode-version: [1.80.2, stable]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
         cache: npm
 
     - name: Cache VS Code test binaries
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: .vscode-test
         key: vscode-test-${{ runner.os }}-${{ runner.arch }}-${{ matrix.vscode-version }}
@@ -61,16 +61,16 @@ jobs:
     needs: test
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: 22.x
         cache: npm
 
     - name: Cache VS Code test binaries
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: .vscode-test
         key: vscode-test-${{ runner.os }}-${{ runner.arch }}-stable
@@ -92,7 +92,7 @@ jobs:
       run: xvfb-run -a npm run vsix:install-smoke
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: vsix
         path: '*.vsix'
