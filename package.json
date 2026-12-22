@@ -384,7 +384,7 @@
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.1",
     "eslint": "^8.45.0",
-    "glob": "^10.3.3",
+    "glob": "^15.0.5",
     "mocha": "^10.2.0",
     "typescript": "^5.1.6",
     "vscode-oniguruma": "^2.0.1",
