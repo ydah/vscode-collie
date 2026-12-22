@@ -391,6 +391,6 @@
     "vscode-textmate": "^9.3.2"
   },
   "dependencies": {
-    "vscode-languageclient": "^8.1.0"
+    "vscode-languageclient": "^12.0.0"
   }
 }
